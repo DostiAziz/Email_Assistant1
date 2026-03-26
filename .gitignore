@@ -2,3 +2,8 @@
 /.env
 /.venv
 /__pycache__
+
+
+.claude/
+.env
+.copilot/
