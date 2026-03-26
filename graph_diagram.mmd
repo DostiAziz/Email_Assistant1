@@ -1,0 +1,32 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	supervisor(supervisor)
+	triage(triage)
+	summarizer(summarizer)
+	drafter(drafter)
+	scheduler(scheduler)
+	rewrite(rewrite)
+	executor(executor)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> supervisor;
+	triage --> supervisor;
+	summarizer --> supervisor;
+	drafter --> supervisor;
+	scheduler --> supervisor;
+	rewrite --> supervisor;
+	executor --> __end__;
+	supervisor -.-> __end__;
+	supervisor -.-> triage;
+	supervisor -.-> summarizer;
+	supervisor -.-> drafter;
+	supervisor -.-> scheduler;
+	supervisor -.-> rewrite;
+	supervisor -.-> executor;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
