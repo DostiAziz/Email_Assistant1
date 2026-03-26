@@ -8,9 +8,11 @@ Step-by-step walkthrough to demonstrate all system capabilities.
 
 1. Install dependencies and configure `.env` (see README Quick Start)
 2. Start the dashboard:
+
    ```bash
    streamlit run streamlit_app.py
    ```
+
 3. Open `http://localhost:8501` in your browser
 
 ---
@@ -105,7 +107,7 @@ Processes all 3 seeded emails automatically. Add `--verbose` for full debug outp
 ## What to Highlight
 
 | Feature | Where to show it |
-|---|---|
+| --- | --- |
 | Orchestrator-worker routing | Streamlit "Agent Orchestration" step list |
 | Structured triage output | Analysis Results → Triage & Intent card |
 | Calendar-first scheduling | Demo 2 — proposed alternative time |
