@@ -13,18 +13,15 @@ from tools.mail import mail_instance
 from tools.calendar import calendar_instance
 from schemas.state import AgentState
 
-# ── Logging Configuration ──────────────────────────────────────────────────────
 logging.basicConfig(level=settings.log_level, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# ── Page Configuration ──────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="AI Email Assistant",
     page_icon="",
     layout="wide",
 )
 
-# ── Premium CSS ────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
@@ -88,11 +85,9 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ── App Header ──────────────────────────────────────────────────────────────────
 st.markdown('<div class="header-style">Intelligent Email Assistant</div>', unsafe_allow_html=True)
 st.markdown('<div class="subheader-style">Autonomous agent for triage, summarization, and task orchestration.</div>', unsafe_allow_html=True)
 
-# ── Initialization ───────────────────────────────────────────────────────────────
 if "mail_client" not in st.session_state:
     st.session_state.mail_client = mail_instance
 if "calendar_client" not in st.session_state:
@@ -131,7 +126,6 @@ def run_pipeline(email):
     st.session_state.app.invoke(initial_state, config=config)
     st.session_state.auto_processing.add(email.id)
 
-# ── Sidebar: Email List ─────────────────────────────────────────────────────────
 with st.sidebar:
     st.title("📬 Inbox")
     
@@ -190,7 +184,6 @@ with st.sidebar:
             st.markdown(label_html, unsafe_allow_html=True)
             st.divider()
 
-# ── Main View ───────────────────────────────────────────────────────────────────
 if st.session_state.current_email:
     email = st.session_state.current_email
     
@@ -349,7 +342,7 @@ if st.session_state.current_email:
 
             if draft:
                 if is_sent:
-                    st.success("✅ Email Sent Successfully")
+                    st.success("✅Email Sent Successfully")
                 else:
                     st.success("📝 Draft Reply Ready")
                     

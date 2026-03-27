@@ -24,7 +24,6 @@ from graph import build_graph
 from schemas.state import AgentState
 from tools.mail import MockMailClient
 
-# ── Logging Setup ──────────────────────────────────────────────────────────────
 
 
 def setup_logging(verbose: bool = False) -> None:
@@ -39,7 +38,6 @@ def setup_logging(verbose: bool = False) -> None:
     logging.getLogger("chromadb").setLevel(logging.WARNING)
 
 
-# ── Display Helpers ────────────────────────────────────────────────────────────
 
 
 def print_separator(char: str = "─", width: int = 60) -> None:
@@ -99,7 +97,7 @@ def simulate_human_approval(state: dict) -> bool:
     if not pending:
         return True
 
-    print(f"\n🔔 Approval required: {pending}")
+    print(f"\n Approval required: {pending}")
 
     if draft := state.get("draft_reply"):
         print(f"   Draft reply to {', '.join(draft.to)}:")
@@ -118,7 +116,6 @@ def simulate_human_approval(state: dict) -> bool:
     return True
 
 
-# ── Main Processing Loop ──────────────────────────────────────────────────────
 
 
 def process_email(app, email) -> dict:

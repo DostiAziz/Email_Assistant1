@@ -14,7 +14,6 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
-# ── Enums ──────────────────────────────────────────────────────────────────────
 
 
 class EmailIntent(str, Enum):
@@ -36,7 +35,6 @@ class Priority(str, Enum):
     P3_LOW = "P3"
 
 
-# ── Email ──────────────────────────────────────────────────────────────────────
 
 
 class EmailMessage(BaseModel):
@@ -62,7 +60,6 @@ class EmailThread(BaseModel):
     participants: list[str] = Field(default_factory=list)
 
 
-# ── Agent Outputs ──────────────────────────────────────────────────────────────
 
 
 class TriageResult(BaseModel):

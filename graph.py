@@ -64,25 +64,6 @@ def build_graph(with_checkpointer: bool = True) -> StateGraph:
     Returns:
         Compiled LangGraph application ready to invoke.
 
-    Graph structure:
-        ┌─────────────┐
-        │   START      │
-        └──────┬───────┘
-               ▼
-        ┌─────────────┐     ┌──────────┐
-        │  supervisor  │────▶│  triage  │──┐
-        │  (router)    │     └──────────┘  │
-        │              │     ┌──────────┐  │
-        │              │────▶│summarizer│──┤
-        │              │     └──────────┘  │
-        │              │     ┌──────────┐  │
-        │              │────▶│ drafter  │──┤  (all loop back)
-        │              │     └──────────┘  │
-        │              │     ┌──────────┐  │
-        │              │────▶│scheduler │──┘
-        │              │     └──────────┘
-        │              │────▶ END (FINISH)
-        └─────────────┘
     """
     graph = StateGraph(AgentState)
 
@@ -119,11 +100,9 @@ def build_graph(with_checkpointer: bool = True) -> StateGraph:
     for agent_name in ("triage", "summarizer", "drafter", "scheduler", "rewrite"):
         graph.add_edge(agent_name, "supervisor")
 
-    # ── Executor is Terminal ──────────────────────────────────────────────
     # After the executor runs, we go straight to END
     graph.add_edge("executor", END)
 
-    # ── Compile ────────────────────────────────────────────────────────────
     compile_kwargs = {}
     if with_checkpointer:
         from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
@@ -141,7 +120,6 @@ def build_graph(with_checkpointer: bool = True) -> StateGraph:
         serializer = JsonPlusSerializer(allowed_msgpack_modules=allowed)
         compile_kwargs["checkpointer"] = MemorySaver(serde=serializer)
         # Pause the graph before executor so the human can approve/reject/revise
-        # before any side-effects (send email, create calendar event) occur.
         compile_kwargs["interrupt_before"] = ["executor"]
 
     app = graph.compile(**compile_kwargs)

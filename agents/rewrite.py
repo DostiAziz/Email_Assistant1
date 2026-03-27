@@ -67,7 +67,7 @@ def rewrite_agent(state: AgentState) -> dict:
 
     _p = load_prompt("rewrite")
 
-    # ── 1. Learning Phase: Extract & Store Rule ────────────────────────────────
+    # Learning Phase: Extract & Store Rule 
     # Fetch prior rules BEFORE storing the new one so the refinement prompt
     # doesn't list the same rule twice (once in prior_rules, once in feedback).
     prior_rules = _memory.get_contact_rules(email.sender)
@@ -93,7 +93,7 @@ def rewrite_agent(state: AgentState) -> dict:
     except Exception as e:
         logger.error(f"[Rewrite] Failed to learn from feedback: {e}")
 
-    # ── 2. Refinement Phase: Generate New Draft ────────────────────────────────
+    # Refinement Phase: Generate New Draft 
     llm = _get_llm()
     prior_rules_str = (
         "\n".join(f"- {r['content']}" for r in prior_rules)

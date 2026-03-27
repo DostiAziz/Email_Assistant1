@@ -55,44 +55,44 @@ def supervisor_agent(state: AgentState) -> dict:
     """
     iteration = state.get("iteration_count", 0) + 1
     
-    # 1. Safety: limit loops
+    #  Safety: limit loops
     if iteration > settings.max_supervisor_loops:
         logger.warning("Max loops reached")
         return {"next_agent": "FINISH", "iteration_count": iteration}
 
     triage = state.get("triage_result")
     
-    # 2. Always triage first
+    #  Safety: Always triage first
     if not triage:
         return _route(iteration, state, "triage", "No triage result yet.")
 
-    # 3. Informational/Spam = FINISH
+    #  Informational/Spam = FINISH
     if triage.intent in (EmailIntent.SPAM, EmailIntent.INFORMATIONAL):
         return _route(iteration, state, "FINISH", f"Email is {triage.intent.value}.")
 
-    # 4. Summarize if needed
+    #  Summarize if needed
     if not state.get("thread_summary"):
         return _route(iteration, state, "summarizer", "Need context.")
 
-    # 5. Handle human feedback — rewrite the draft before re-presenting for approval
+    #  Handle human feedback — rewrite the draft before re-presenting for approval
     if state.get("human_feedback"):
         return _route(iteration, state, "rewrite", "Human provided feedback.")
 
-    # 6. Scheduling priority (runs before drafting so meeting emails schedule first)
+    #  Scheduling priority (runs before drafting so meeting emails schedule first)
     if _needs_scheduling(state):
         return _route(iteration, state, "scheduler", "Scheduling needed.")
 
-    # 7. Drafting
+    #  Drafting
     if not state.get("draft_reply") and triage.intent in (EmailIntent.ACTION_REQUIRED, EmailIntent.FOLLOW_UP, EmailIntent.MEETING_REQUEST):
         return _route(iteration, state, "drafter", "Composing draft.")
 
-    # 8. All work ready — route to executor.
+    #  All work ready — route to executor.
     # The graph is compiled with interrupt_before=["executor"], so LangGraph
     # will pause here and wait for human approval before executor runs.
     if state.get("pending_action"):
         return _route(iteration, state, "executor", "Work ready, awaiting human approval.")
 
-    # 9. Fallback: FINISH
+    #  Fallback: FINISH
     return _route(iteration, state, "FINISH", "All work complete.")
 
 def _route(iteration: int, state: AgentState, agent: str, reasoning: str) -> dict:

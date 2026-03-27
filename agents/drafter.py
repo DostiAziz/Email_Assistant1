@@ -65,23 +65,22 @@ def drafter_agent(state: AgentState) -> dict:
     if not email:
         return {"error": "Drafter invoked but no current_email in state."}
 
-    # ── Drafting Phase (Initial Turn) ─────────────────────────────────────────
 
     summary = state.get("thread_summary")
     triage = state.get("triage_result")
 
     # Recall relevant context from long-term memory
-    # 1. Global style preferences
+    #  Global style preferences
     global_prefs = _memory.recall(LongTermMemory.PREFERENCES, "tone format length style", n_results=3)
 
-    # 2. Contact-specific rules learned from previous 'rewrite' interactions.
+    #  Contact-specific rules learned from previous 'rewrite' interactions.
     # Uses exact metadata filter — semantic search on email addresses is unreliable.
     contact_rules = _memory.get_contact_rules(email.sender)
 
-    # 3. Contact bio/info — exact lookup by email (not semantic search)
+    #  Contact bio/info — exact lookup by email (not semantic search)
     contact_info_doc = _memory.get_contact(email.sender)
 
-    # 4. Org knowledge relevant to this email (meetings, team context, etc.)
+    #  Org knowledge relevant to this email (meetings, team context, etc.)
     org_query = f"{email.subject} {triage.intent.value if triage else ''}"
     org_knowledge = _memory.recall(LongTermMemory.ORG_KNOWLEDGE, org_query, n_results=2)
 
@@ -133,7 +132,7 @@ def drafter_agent(state: AgentState) -> dict:
     logger.info(f"[Drafter] Composed reply for {email.sender}")
     logger.info(f"  Reasoning: {reasoning}")
     
-    # Debug message with full prompt context for the user to see - keeping it in state messages
+    # Debug message with full prompt context
     debug_msg = AIMessage(
         content=(
             f"**[DEBUG] Drafter Context**\n"
